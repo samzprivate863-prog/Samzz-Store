@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Samzz Store - Top Up PUBG UC & Royale Pass Murah Instan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --card: #111827ee;
+      --accent-green: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59,130,246,0.7);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --disabled: #4b5563;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #0a0e17, #0f172a);
+    }
+    .container { max-width: 460px; margin: 0 auto; padding: 12px; padding-bottom: 100px; }
+
+    /* Banner dengan <img> agar mudah diganti */
+    .banner {
+      position: relative;
+      height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(10,14,23,0.85) 100%);
+      z-index: 1;
+    }
+    .banner-content {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .banner-logo {
+      width: 80px;
+      height: 80px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      margin-bottom: 12px;
+      transition: transform 0.3s;
+    }
+    .banner-logo:hover { transform: scale(1.08); }
+    .banner-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .banner-text h1 { font-size: 1.8rem; margin: 0 0 8px 0; text-shadow: 0 2px 10px black; }
+    .info-tags { display: flex; gap: 12px; font-size: 0.9rem; }
+    .tag { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(4px); }
+
+    .section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+    .section:last-child { margin-bottom: 100px; }
+
+   0-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-blue);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 0 15px var(--accent-blue-glow);
+    }
+
+    input {
+      width: 50%;
+      padding: 14px 16px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.2);
+    }
+
+    .paket-accordion { margin-top: 12px; }
+    .paket-header {
+      background: #0f172a;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .paket-header:hover, .paket-header.active {
+      background: rgba(59,130,246,0.1);
+      border-color: var(--accent-blue);
+    }
+    .paket-header .custom-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--muted);
+      transition: all 0.3s;
+    }
+    .paket-header.active .custom-icon {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 12px var(--accent-blue-glow);
+    }
+    .paket-header .custom-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .paket-header span { flex: 1; font-weight: 600; }
+    .paket-header i.chevron { transition: transform 0.3s; }
+    .paket-header.active i.chevron { transform: rotate(180deg); }
+
+    .paket-content {
+      opacity: 0;
+      transform: translateY(-15px);
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.45s ease;
+      padding: 0 16px;
+    }
+    .paket-content.show {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 800px;
+    }
+
+    .option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);       /* paksa 3 kolom */
+  gap: 10px;                                   /* sedikit lebih kecil biar muat rapi */
+  margin-top: 16px;
+}
+
+/* Optional: biar tetap responsif kalau layar sangat kecil (<320px) */
+@media (max-width: 360px) {
+  .option-grid {
+    grid-template-columns: repeat(2, 1fr);     /* fallback ke 2 kolom kalau terlalu sempit */
+    gap: 8px;
+  }
+}
+    .option-card {
+  background: #1e293b;
+  padding: 12px 8px;          /* padding lebih kecil biar muat */
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;          /* biar tinggi seragam */
+}
+    .option-card:hover,
+    .option-card.selected {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 25px var(--accent-blue-glow);
+      transform: scale(1.06);
+    }
+    .option-card strong { display: block; font-size: 1.1rem; margin-top: 6px; }
+    .option-card small { color: var(--muted); font-size: 0.85rem; }
+    .option-card img { width: 50px; height: 50px; object-fit: contain; }
+
+    .btn-wa {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+    .btn-wa:disabled {
+      background: var(--disabled);
+      color: #9ca3af;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-wa:not(:disabled) {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 8px 25px rgba(16,185,129,0.5);
+    }
+    .btn-wa:not(:disabled):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(16,185,129,0.7);
+    }
+  
+  /* Modal Styles – Neon Blue Glow (cocok tema PUBG) */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #111827, #0f172a);
+  border: 2px solid var(--accent-blue);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 0 40px var(--accent-blue-glow), 0 0 80px rgba(59,130,246,0.35);
+  overflow: hidden;
+  transform: scale(0.8);
+  animation: modalPop 0.4s forwards;
+}
+
+@keyframes modalPop {
+  to { transform: scale(1); }
+}
+
+.modal-header {
+  background: rgba(59,130,246,0.15);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  text-shadow: 0 0 10px var(--accent-blue);
+  color: #60a5fa;
+}
+
+.close-btn {
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.modal-body p {
+  margin: 12px 0;
+  font-size: 1.05rem;
+}
+
+.highlight-id {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #93c5fd;
+  background: rgba(59,130,246,0.1);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.warning-text {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  justify-content: center;
+}
+
+.btn-modal {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1.05rem;
+}
+
+.btn-modal.cancel {
+  background: #374151;
+  color: white;
+}
+
+.btn-modal.cancel:hover {
+  background: #4b5563;
+  transform: translateY(-2px);
+}
+
+.btn-modal.confirm {
+  background: linear-gradient(135deg, var(--accent-green), #059669);
+  color: white;
+  box-shadow: 0 0 20px var(--glow-green);
+}
+
+.btn-modal.confirm:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 35px rgba(16,185,129,0.8);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+  
+    /* Payment styling khusus */
+#ewallet .option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 kolom fix */
+  gap: 14px;
+}
+  #ewallet .option-card {
+  background: #1e293b;
+  padding: 20px 10px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid #334155;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 120px; /* bikin rata */
+}
+
+#ewallet .option-card img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+#ewallet .option-card strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+  #ewallet .option-card.selected {
+  border: 2px solid #3b82f6;
+  box-shadow: 0 0 25px rgba(59,130,246,0.5);
+  transform: translateY(-2px);
+}
+  .paket-header.active {
+  border: 1px solid #3b82f6;
+  box-shadow: 0 0 20px rgba(59,130,246,0.3);
+}
+  #ewallet .option-card:hover {
+  transform: translateY(-3px);
+  border-color: #6366f1;
+}
+  
+  @keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Banner dengan <img> yang mudah diganti -->
+  <div class="banner">
+    <!-- Ganti src ini dengan foto banner PUBG yang kamu mau -->
+    <img src="banner pubg.jpg" alt="PUBG Banner">
+    <div class="banner-content">
+      <div class="banner-logo">
+        <!-- Ganti logo toko kamu di sini -->
+        <img src="pg.jpg" alt="Samzz PUBG">
+      </div>
+      <div class="banner-text">
+        <h1>PUBG MOBILE UC </h1>
+        <div class="info-tags">
+          <span class="tag"><i class="fas fa-globe"></i> Tencent Games </span>
+          <span class="tag"><i class="fas fa-clock"></i> 5 - 10 menit</span>
+          <span class="tag"><i class="fas fa-headset"></i> 24 Jam</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="section">
+    <div class="step-title">
+      <div class="step-num">1</div>
+      Masukkan Player ID PUBG
+    </div>
+    <input type="text" id="idPUBG" placeholder="Masukkan ID" maxlength="11" pattern="[0-9]*" inputmode="numeric"/>
+  </div>
+
+  <!-- Step 2: Pilih Paket -->
+  <div class="section">
+    <div class="step-title">
+      <div class="step-num">2</div>
+      Pilih Paket
+    </div>
+    <div class="paket-accordion">
+
+      <div class="paket-header" data-target="uc">
+        <div class="custom-icon">
+          <!-- Ganti icon UC PUBG kamu -->
+          <img src="uc.png" alt="UC">
+        </div>
+        <span>UC</span>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+      <div class="paket-content" id="uc">
+        <div class="option-grid">
+          <div class="option-card" data-value="60 UC" data-price="Rp 20.000"><strong>60 UC</strong><small>Rp 20.000</small></div>
+          <div class="option-card" data-value="325 UC " data-price="Rp 82.000"><strong>325 UC</strong><small>Rp 82.000</small></div>
+          <div class="option-card" data-value="660 UC " data-price="Rp 164.000"><strong>660 UC</strong><small>Rp 164.000</small></div>
+          <div class="option-card" data-value="1800 UC " data-price="Rp 403.000"><strong>1800 UC</strong><small>Rp 403.000</small></div>
+          <div class="option-card" data-value="3850 UC " data-price="Rp 800.000"><strong>3850 UC</strong><small>Rp 800.000</small></div>
+        </div>
+      </div>
+
+      <div class="paket-header" data-target="royale">
+    </div>
+  </div>
+
+  <!-- Step 3: Pilih Pembayaran -->
+  <div class="section">
+    <div class="step-title">
+      <div class="step-num">3</div>
+      Pilih Pembayaran
+    </div>
+    <div class="paket-accordion">
+      <div class="paket-header" data-target="ewallet">
+        <i class="fas fa-wallet" style="font-size:1.8rem; color:var(--muted);"></i>
+        <span>E-Wallet &</span>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+      <div class="paket-content" id="ewallet">
+  <div class="option-grid">
+    <div class="option-card" data-method="DANA">
+      <img src="dana.jpg" alt="DANA">
+      <strong>DANA</strong>
+    </div>
+    <div class="option-card" data-method="QRIS">
+      <img src="Qris.jpg" alt="QRIS" style="width:60px;height:60px;">
+      <strong>QRIS</strong>
+    </div>
+  </div>
+</div>
+
+  <!-- Modal Peringatan Custom untuk PUBG Mobile -->
+<div id="warningModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>⚠️ PERINGATAN PENTING ⚠️</h2>
+      <span class="close-btn">×</span>
+    </div>
+    <div class="modal-body">
+      <p>Pastikan Player ID PUBG Mobile yang Anda masukkan <strong>sudah BENAR 100%</strong>!</p>
+      <p class="highlight-id">Player ID Yang Dimasukan: <span id="modalPUBGID"></span></p>
+      <p class="warning-text">Admin <strong>tidak bertanggung jawab</strong> jika Player ID yang kamu masukan salah.<br>
+      UC tidak akan masuk dan <strong>tidak bisa refund</strong>.</p>
+      <p style="margin-top:16px; font-size:0.95rem; color:#93c5fd;">
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button id="btnCancel" class="btn-modal cancel">Cek Ulang</button>
+      <button id="btnConfirm" class="btn-modal confirm">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<button class="btn-wa" id="btnBayar" disabled>Buat Pesanan</button>
+    
+     <!-- PAYMENT LOADING MODERN -->
+<div id="paymentLoading" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  font-family:sans-serif;
+">
+
+  <div style="
+    width:90%;
+    max-width:400px;
+    background:#111827;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.7);
+  ">
+
+    <!-- ICON -->
+    <div id="loadingIcon" style="font-size:40px; margin-bottom:15px;">
+      💳
+    </div>
+
+    <h2 id="loadingTitle">Mengalihkan ke halaman pembayaran</h2>
+<p id="loadingDesc">Pesanan sedang dibuat, mohon tunggu...</p>
+
+    <!-- PROGRESS BAR -->
+    <div id="progressContainer" style="margin-top:20px;">
+      <div style="
+        width:100%;
+        height:10px;
+        background:#1f2937;
+        border-radius:20px;
+        overflow:hidden;
+      ">
+        <div id="progressBar" style="
+          width:0%;
+          height:100%;
+          background:linear-gradient(90deg,#f59e0b,#fbbf24);
+          transition:width 0.3s;
+        "></div>
+      </div>
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        margin-top:8px;
+        font-size:13px;
+      ">
+        <span id="progressText">Menghubungkan ke server...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+    </div>
+
+    <div id="successCheck" style="
+  display:none;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#22c55e;
+  justify-content:center;
+  align-items:center;
+  margin:auto;
+  animation:pop 0.4s ease;
+">
+  <svg viewBox="0 0 24 24" width="60" height="60">
+    <path fill="none" stroke="white" stroke-width="3"
+      d="M5 13l4 4L19 7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-dasharray="30"
+      stroke-dashoffset="30"
+      id="checkPath"
+    />
+  </svg>
+</div>
+
+</div>
+
+<script>
+  const idInput = document.getElementById('idPUBG');
+  const btnBayar = document.getElementById('btnBayar');
+  const modal = document.getElementById('warningModal');
+  const modalPUBGID = document.getElementById('modalPUBGID');
+  const btnConfirm = document.getElementById('btnConfirm');
+  const btnCancel = document.getElementById('btnCancel');
+  const closeBtn = document.querySelector('.close-btn');
+
+  idInput.addEventListener('input', checkComplete);
+
+  document.querySelectorAll('.paket-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const targetId = header.dataset.target;
+      const content = document.getElementById(targetId);
+      const chevron = header.querySelector('.chevron');
+
+      document.querySelectorAll('.paket-content.show').forEach(c => {
+        if (c !== content) c.classList.remove('show');
+      });
+      document.querySelectorAll('.paket-header.active').forEach(h => {
+        if (h !== header) h.classList.remove('active');
+      });
+
+      content.classList.toggle('show');
+      header.classList.toggle('active');
+      chevron.style.transform = content.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+      checkComplete();
+    });
+  });
+
+  document.querySelectorAll('.option-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const parent = card.closest('.option-grid');
+      parent.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      checkComplete();
+    });
+  });
+
+  function checkComplete() {
+    const idValid = idInput.value.trim().length >= 8;
+    const paketSelected = document.querySelector('.paket-content.show .option-card.selected') ||
+                         document.querySelector('.paket-content .option-card.selected');
+    const walletSelected = document.querySelector('#ewallet .option-card.selected');
+
+    btnBayar.disabled = !(idValid && paketSelected && walletSelected);
+  }
+
+  // Tampilkan modal saat klik bayar
+  btnBayar.addEventListener('click', () => {
+    const id = idInput.value.trim();
+    modalPUBGID.textContent = id || '(belum diisi)';
+    modal.classList.add('show');
+  });
+
+  // Tutup modal
+  closeBtn.addEventListener('click', () => modal.classList.remove('show'));
+  btnCancel.addEventListener('click', () => modal.classList.remove('show'));
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('show');
+  });
+
+  const title = document.getElementById("loadingTitle");
+const desc = document.getElementById("loadingDesc");
+
+btnConfirm.addEventListener('click', () => {
+  modal.classList.remove('show');
+
+  const paketCard = document.querySelector('.option-card.selected[data-value]');
+  const paket = paketCard ? paketCard.dataset.value : 'Unknown';
+  const priceText = paketCard ? paketCard.dataset.price : '0';
+
+  const walletCard = document.querySelector('#ewallet .option-card.selected');
+  const wallet = walletCard ? walletCard.dataset.method : 'Unknown';
+
+  const id = idInput.value.trim();
+
+  const loading = document.getElementById("paymentLoading");
+  const bar = document.getElementById("progressBar");
+  const percent = document.getElementById("progressPercent");
+  const text = document.getElementById("progressText");
+
+  loading.style.display = "flex";
+
+  let steps = [
+    { val: 25, text: "Menghubungkan ke server..." },
+    { val: 50, text: "Memvalidasi akun..." },
+    { val: 75, text: "Menyiapkan pembayaran..." },
+    { val: 100, text: "Berhasil!" }
+  ];
+
+  let i = 0;
+
+  const interval = setInterval(() => {
+
+    if (i >= steps.length) {
+      clearInterval(interval);
+
+      document.getElementById("progressContainer").style.display = "none";
+      document.getElementById("loadingIcon").style.display = "none";
+      title.style.display = "none";
+      desc.style.display = "none";
+
+      const success = document.getElementById("successCheck");
+      const path = document.getElementById("checkPath");
+
+      success.style.display = "flex";
+      path.style.animation = "drawCheck 0.6s ease forwards";
+
+      setTimeout(() => {
+
+        if (wallet === "DANA") {
+          const cleanPrice = priceText.replace(/\D/g, '');
+
+          window.location.href =
+          `Dana.html?id=${id}&items=${encodeURIComponent(paket)}&total=${cleanPrice}&service=PUBG Mobile`;
+        }
+
+        if (wallet === "QRIS") {
+  const cleanPrice = priceText.replace(/\D/g, '');
+  
+  window.location.href = `Qris.html?game=PUBG Mobile&id=${encodeURIComponent(id)}&items=${encodeURIComponent(paket)}&total=${cleanPrice}&qris=QRIS`;
+}
+
+      }, 1500);
+
+      return;
+    }
+
+    bar.style.width = steps[i].val + "%";
+    percent.textContent = steps[i].val + "%";
+    text.textContent = steps[i].text;
+
+    i++;
+
+  }, 700);
+});
+</script>
+
+</body>
+</html>

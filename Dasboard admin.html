@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samz Store - Admin Live Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&family=Space+Grotesk:wght=600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .logo-font { font-family: 'Space Grotesk', sans-serif; }
+    .glass-card { background: #161925; border: 1px solid rgba(255, 255, 255, 0.05); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f111a; }
+    ::-webkit-scrollbar-thumb { background: #1f2235; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2a2e49; }
+  </style>
+</head>
+<body class="bg-[#0f111a] text-gray-100 min-h-screen flex overflow-hidden relative">
+
+  <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-40 hidden md:hidden transition-opacity duration-300 opacity-0"></div>
+
+  <aside id="sidebar" class="w-64 bg-[#141622] border-r border-zinc-800/80 fixed md:sticky inset-y-0 left-0 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col justify-between h-screen">
+    <div>
+      <div class="p-6 border-b border-zinc-800/50 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+          </div>
+          <span class="logo-font font-bold text-lg bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">Samz Admin</span>
+        </div>
+        <button onclick="toggleSidebar()" class="p-1 rounded-lg hover:bg-zinc-800 text-zinc-400 md:hidden">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <nav class="p-4 space-y-1.5">
+        <button id="menuPesanan" onclick="switchTab('pesanan')" class="w-full flex items-center gap-3 px-4 py-3 bg-cyan-500/10 text-cyan-400 rounded-xl font-medium text-sm transition-all text-left">
+          <i data-lucide="activity" class="w-4 h-4"></i> Live Pesanan
+        </button>
+        <button id="menuUlasan" onclick="switchTab('ulasan')" class="w-full flex items-center gap-3 px-4 py-3 text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200 rounded-xl font-medium text-sm transition-all text-left">
+          <i data-lucide="star" class="w-4 h-4"></i> Live Ulasan
+        </button>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-zinc-800/50 text-xs text-zinc-500 text-center">
+      v2.4 • © Samz Store
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+    <header class="h-16 border-b border-zinc-800/60 bg-[#11131f] px-4 md:px-6 flex items-center justify-between flex-shrink-0">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="p-2 rounded-xl bg-zinc-800/50 text-zinc-300 border border-zinc-700/50 hover:bg-zinc-800 md:hidden transition-all active:scale-95">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <h1 id="headerTitle" class="text-xs md:text-sm font-semibold tracking-wide text-zinc-300 uppercase">MONITORING TRANSAKSI LIVE</h1>
+        </div>
+      </div>
+    </header>
+
+    <div id="contentPesanan" class="p-4 md:p-6 flex-1 overflow-y-auto space-y-6">
+      <div class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-zinc-800/50">
+        <div class="px-6 py-4 bg-zinc-900/40 border-b border-zinc-800/60 flex justify-between items-center">
+          <h2 class="text-xs font-bold tracking-wider text-zinc-400 uppercase">Daftar Antrean Masuk</h2>
+          <span id="counter" class="bg-cyan-500/10 text-cyan-400 text-[11px] px-2.5 py-1 rounded-full font-semibold">0 Pesanan</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[800px]">
+            <thead>
+              <tr class="border-b border-zinc-800/80 bg-zinc-900/20 text-zinc-400 text-[11px] font-semibold uppercase tracking-wider">
+                <th class="py-3.5 px-6">Waktu Masuk</th>
+                <th class="py-3.5 px-6">Kode Pesanan</th>
+                <th class="py-3.5 px-6">Layanan / Game</th>
+                <th class="py-3.5 px-6">Data Akun (ID / Server)</th>
+                <th class="py-3.5 px-6">Jumlah</th>
+                <th class="py-3.5 px-6">Metode</th>
+                <th class="py-3.5 px-6">Total Harga</th>
+                <th class="py-3.5 px-6 text-center">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-zinc-800/40 text-xs text-zinc-300">
+              <tr id="emptyOrderRow">
+                <td colspan="8" class="py-8 text-center text-zinc-500 italic">Belum ada pesanan masuk secara live...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="contentUlasan" class="p-4 md:p-6 flex-1 overflow-y-auto space-y-6 hidden">
+      <div class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-zinc-800/50">
+        <div class="px-6 py-4 bg-zinc-900/40 border-b border-zinc-800/60 flex justify-between items-center">
+          <h2 class="text-xs font-bold tracking-wider text-zinc-400 uppercase">Feedback & Ulasan Masuk (Admin Panel)</h2>
+          <span id="reviewCounter" class="bg-amber-500/10 text-amber-400 text-[11px] px-2.5 py-1 rounded-full font-semibold">0 Ulasan</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[800px]">
+            <thead>
+              <tr class="border-b border-zinc-800/80 bg-zinc-900/20 text-zinc-400 text-[11px] font-semibold uppercase tracking-wider">
+                <th class="py-3.5 px-6">Waktu</th>
+                <th class="py-3.5 px-6">Kode Pesanan</th>
+                <th class="py-3.5 px-6">Layanan</th>
+                <th class="py-3.5 px-6">Nama Pembeli</th>
+                <th class="py-3.5 px-6">Rating</th>
+                <th class="py-3.5 px-6">Isi Ulasan Pengalaman Belanja</th>
+                <th class="py-3.5 px-6 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="reviewTableBody" class="divide-y divide-zinc-800/40 text-xs text-zinc-300">
+              <tr id="emptyReviewRow">
+                <td colspan="7" class="py-8 text-center text-zinc-500 italic">Belum ada ulasan yang masuk dari pembeli.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDisiniIsiPakeApiKeyAsliAnda",
+  authDomain: "samzz-store-7a364.firebaseapp.com",
+  databaseURL: "https://samzz-store-7a364-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "samzz-store-7a364",
+  storageBucket: "samzz-store-7a364.appspot.com",
+  messagingSenderId: "338944837330",
+  appId: "1:338944837330:web:8e390c37fbd865ffb587da"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const database = firebase.database();
+
+const tableBody =
+  document.getElementById('tableBody');
+
+const reviewTableBody =
+  document.getElementById('reviewTableBody');
+
+
+// ================= SIDEBAR =================
+
+function toggleSidebar() {
+
+  const sidebar =
+    document.getElementById('sidebar');
+
+  const backdrop =
+    document.getElementById('sidebarBackdrop');
+
+  sidebar.classList.toggle('-translate-x-full');
+
+  backdrop.classList.toggle('hidden');
+
+  setTimeout(() => {
+    backdrop.classList.toggle('opacity-0');
+  }, 10);
+}
+
+
+// ================= TAB =================
+
+function switchTab(tab) {
+
+  const menuPesanan =
+    document.getElementById('menuPesanan');
+
+  const menuUlasan =
+    document.getElementById('menuUlasan');
+
+  const contentPesanan =
+    document.getElementById('contentPesanan');
+
+  const contentUlasan =
+    document.getElementById('contentUlasan');
+
+  const headerTitle =
+    document.getElementById('headerTitle');
+
+  if (tab === 'pesanan') {
+
+    menuPesanan.className =
+      "w-full flex items-center gap-3 px-4 py-3 bg-cyan-500/10 text-cyan-400 rounded-xl font-medium text-sm transition-all text-left";
+
+    menuUlasan.className =
+      "w-full flex items-center gap-3 px-4 py-3 text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200 rounded-xl font-medium text-sm transition-all text-left";
+
+    contentPesanan.classList.remove('hidden');
+
+    contentUlasan.classList.add('hidden');
+
+    headerTitle.innerText =
+      "MONITORING TRANSAKSI LIVE";
+
+  } else {
+
+    menuUlasan.className =
+      "w-full flex items-center gap-3 px-4 py-3 bg-cyan-500/10 text-cyan-400 rounded-xl font-medium text-sm transition-all text-left";
+
+    menuPesanan.className =
+      "w-full flex items-center gap-3 px-4 py-3 text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200 rounded-xl font-medium text-sm transition-all text-left";
+
+    contentUlasan.classList.remove('hidden');
+
+    contentPesanan.classList.add('hidden');
+
+    headerTitle.innerText =
+      "FEEDBACK & ULASAN PELANGGAN";
+  }
+
+  if (window.innerWidth < 768) {
+    toggleSidebar();
+  }
+}
+
+
+// ================= COUNTER =================
+
+function updateCounters() {
+
+  const orderRows =
+    document.querySelectorAll(
+      '#tableBody tr:not(#emptyOrderRow)'
+    );
+
+  const reviewRows =
+    document.querySelectorAll(
+      '#reviewTableBody tr:not(#emptyReviewRow)'
+    );
+
+  document.getElementById('counter').innerText =
+    `${orderRows.length} Pesanan`;
+
+  document.getElementById('reviewCounter').innerText =
+    `${reviewRows.length} Ulasan`;
+
+  if (orderRows.length === 0) {
+
+    tableBody.innerHTML = `
+      <tr id="emptyOrderRow">
+        <td colspan="8"
+          class="py-8 text-center text-zinc-500 italic">
+
+          Belum ada pesanan masuk secara live...
+
+        </td>
+      </tr>
+    `;
+  }
+
+  if (reviewRows.length === 0) {
+
+    reviewTableBody.innerHTML = `
+      <tr id="emptyReviewRow">
+        <td colspan="6"
+          class="py-8 text-center text-zinc-500 italic">
+
+          Belum ada ulasan yang masuk dari pembeli.
+
+        </td>
+      </tr>
+    `;
+  }
+}
+
+
+// ================= STATUS =================
+
+function generateStatusHTML(status) {
+
+  if (status === "PROCESSING") {
+
+    return `
+      <span class="px-2.5 py-1 rounded-md text-[10px]
+      font-bold bg-blue-500/10 text-blue-400
+      border border-blue-500/20 mr-2
+      flex items-center gap-1">
+
+        <i data-lucide="loader-circle"
+          class="w-3.5 h-3.5 animate-spin"></i>
+
+        PROCESSING
+      </span>
+    `;
+  }
+
+  if (status === "ON_HOLD") {
+
+    return `
+      <span class="px-2.5 py-1 rounded-md text-[10px]
+      font-bold bg-amber-500/10 text-amber-400
+      border border-amber-500/20 mr-2
+      flex items-center gap-1">
+
+        <i data-lucide="pause-circle"
+          class="w-3.5 h-3.5"></i>
+
+        ON HOLD
+      </span>
+    `;
+  }
+
+  if (status === "COMPLETED") {
+
+    return `
+      <span class="text-emerald-400 font-bold
+      flex items-center gap-1">
+
+        <i data-lucide="check-circle"
+          class="w-3.5 h-3.5"></i>
+
+        Sukses
+      </span>
+    `;
+  }
+
+  if (status === "REJECTED") {
+
+    return `
+      <span class="text-red-400 font-bold
+      flex items-center gap-1">
+
+        <i data-lucide="x-circle"
+          class="w-3.5 h-3.5"></i>
+
+        Ditolak
+      </span>
+    `;
+  }
+
+  return `
+    <span class="px-2.5 py-1 rounded-md text-[10px]
+    font-bold bg-zinc-700/30 text-zinc-400
+    border border-zinc-700/50 mr-2
+    flex items-center gap-1">
+
+      <i data-lucide="clock-3"
+        class="w-3.5 h-3.5"></i>
+
+      PENDING
+    </span>
+  `;
+}
+
+
+// ================= BUTTON =================
+
+function generateButtons(orderKey, data) {
+
+  if (
+    data.status === "COMPLETED" ||
+    data.status === "REJECTED"
+  ) {
+    return "";
+  }
+
+  return `
+
+    <button
+      onclick="processOrder('${orderKey}')"
+      class="p-1.5 bg-blue-500/10
+      hover:bg-blue-500 hover:text-zinc-950
+      text-blue-400 rounded-lg transition-all">
+
+      <i data-lucide="play"
+        class="w-3.5 h-3.5"></i>
+    </button>
+
+    <button
+      onclick="holdOrder('${orderKey}')"
+      class="p-1.5 bg-amber-500/10
+      hover:bg-amber-500 hover:text-zinc-950
+      text-amber-400 rounded-lg transition-all">
+
+      <i data-lucide="pause"
+        class="w-3.5 h-3.5"></i>
+    </button>
+
+    <button
+      onclick="completeOrder('${orderKey}', '${data.game || ''}')"
+      class="p-1.5 bg-emerald-500/10
+      hover:bg-emerald-500 hover:text-zinc-950
+      text-emerald-400 rounded-lg transition-all">
+
+      <i data-lucide="check"
+        class="w-3.5 h-3.5"></i>
+    </button>
+
+    <button
+      onclick="rejectOrder('${orderKey}')"
+      class="p-1.5 bg-orange-500/10
+      hover:bg-orange-500 hover:text-zinc-950
+      text-orange-400 rounded-lg transition-all">
+
+      <i data-lucide="circle-x"
+        class="w-3.5 h-3.5"></i>
+    </button>
+
+  `;
+}
+
+
+// ================= RENDER ORDER =================
+
+function renderOrder(orderKey, data) {
+
+  const emptyOrderRow =
+    document.getElementById('emptyOrderRow');
+
+  if (emptyOrderRow) {
+    emptyOrderRow.remove();
+  }
+
+  let row =
+    document.getElementById(
+      `row-order-${orderKey}`
+    );
+
+  let rowStyle =
+    "hover:bg-zinc-900/30 transition-colors border-b border-zinc-800/30";
+
+  if (data.status === "COMPLETED") {
+
+    rowStyle =
+      "hover:bg-transparent bg-zinc-900/20 border-l-2 border-zinc-700 opacity-40 transition-all duration-300";
+  }
+
+  if (data.status === "REJECTED") {
+
+    rowStyle =
+      "hover:bg-transparent bg-red-950/10 border-l-2 border-red-900 opacity-40 line-through text-zinc-500 transition-all duration-300";
+  }
+
+  const html = `
+
+    <td class="py-4 px-6 text-zinc-400 font-mono">
+      ${data.tanggal || '-'}
+      ${data.waktu || '-'}
+    </td>
+
+    <td class="py-4 px-6 font-bold text-cyan-400 tracking-wide">
+      ${data.code || orderKey}
+    </td>
+
+    <td class="py-4 px-6 font-medium text-zinc-200">
+      ${data.game || '-'}
+    </td>
+
+    <td class="py-4 px-6 font-mono text-zinc-300">
+
+      ID:
+      <span class="text-emerald-400 font-bold">
+        ${data.playerId || '-'}
+      </span>
+
+      ${data.server
+        ? `| Svr:
+        <span class="text-indigo-400 font-bold">
+          ${data.server}
+        </span>`
+        : ''
+      }
+
+    </td>
+
+    <td class="py-4 px-6 text-zinc-300">
+      ${data.items || '-'}
+    </td>
+
+    <td class="py-4 px-6 text-zinc-400 font-medium">
+      ${data.method || '-'}
+    </td>
+
+    <td class="py-4 px-6 font-bold text-orange-400">
+      ${data.total || '-'}
+    </td>
+
+    <td class="py-4 px-6">
+
+      <div class="flex items-center
+        justify-center gap-1.5">
+
+        ${generateStatusHTML(data.status)}
+
+        ${generateButtons(orderKey, data)}
+
+        <button
+          onclick="deleteOrderRecord('${orderKey}')"
+          class="p-1.5 bg-red-500/10
+          hover:bg-red-500 hover:text-white
+          text-red-400 rounded-lg transition-all">
+
+          <i data-lucide="trash-2"
+            class="w-3.5 h-3.5"></i>
+
+        </button>
+
+      </div>
+
+    </td>
+  `;
+
+  if (!row) {
+
+    row = document.createElement('tr');
+
+    row.id =
+      `row-order-${orderKey}`;
+
+    tableBody.insertBefore(
+      row,
+      tableBody.firstChild
+    );
+  }
+
+  row.className = rowStyle;
+
+  row.innerHTML = html;
+
+  lucide.createIcons();
+
+  updateCounters();
+}
+
+
+// ================= REALTIME ORDER =================
+
+database.ref('samz_orders')
+.on('child_added', function(snapshot) {
+
+  renderOrder(
+    snapshot.key,
+    snapshot.val()
+  );
+
+});
+
+database.ref('samz_orders')
+.on('child_changed', function(snapshot) {
+
+  renderOrder(
+    snapshot.key,
+    snapshot.val()
+  );
+
+});
+
+database.ref('samz_orders')
+.on('child_removed', function(snapshot) {
+
+  const row =
+    document.getElementById(
+      `row-order-${snapshot.key}`
+    );
+
+  if (row) {
+    row.remove();
+  }
+
+  updateCounters();
+});
+
+
+// ================= REVIEW =================
+
+database.ref('samz_reviews')
+.on('child_added', function(snapshot) {
+
+  const reviewKey = snapshot.key;
+
+  const data = snapshot.val();
+
+  const emptyReviewRow =
+    document.getElementById('emptyReviewRow');
+
+  if (emptyReviewRow) {
+    emptyReviewRow.remove();
+  }
+
+  let starHTML = "";
+
+  for (let i = 1; i <= 5; i++) {
+    starHTML += i <= data.rating
+      ? "★"
+      : "☆";
+  }
+
+  const tr =
+    document.createElement('tr');
+
+  tr.id =
+    `row-review-${reviewKey}`;
+
+  tr.className =
+    "hover:bg-zinc-900/30 transition-colors border-b border-zinc-800/30";
+
+  tr.innerHTML = `
+
+<td class="py-4 px-6 text-zinc-400 font-mono">
+${data.waktu || '-'}
+</td>
+
+<td class="py-4 px-6 font-bold text-cyan-400">
+${data.code || '-'}
+</td>
+
+<td class="py-4 px-6 text-zinc-300">
+${data.game || '-'}
+</td>
+
+<td class="py-4 px-6 font-bold text-amber-400">
+${data.buyerName || 'Anomali'}
+</td>
+
+<td class="py-4 px-6 text-amber-400 font-bold">
+${starHTML} (${data.rating}/5)
+</td>
+
+<td class="py-4 px-6 text-zinc-400 italic">
+${data.comment || '-'}
+</td>
+
+<td class="py-4 px-6">
+<div class="flex justify-center">
+
+<button
+onclick="deleteReview('${reviewKey}')"
+class="p-1.5 bg-red-500/10
+hover:bg-red-500
+hover:text-white
+text-red-400
+rounded-lg
+transition-all">
+
+<i data-lucide="trash-2"
+class="w-4 h-4"></i>
+
+</button>
+
+</div>
+</td>
+
+`;
+
+  reviewTableBody.insertBefore(
+    tr,
+    reviewTableBody.firstChild
+  );
+
+  updateCounters();
+});
+
+
+// ================= ACTION =================
+
+function processOrder(orderCode) {
+
+  database.ref('samz_orders/' + orderCode)
+  .update({
+    status: 'PROCESSING'
+  });
+}
+
+function holdOrder(orderCode) {
+
+  database.ref('samz_orders/' + orderCode)
+  .update({
+    status: 'ON_HOLD'
+  });
+}
+
+function completeOrder(orderCode, gameService) {
+
+  let voucherCode = "";
+
+  if (
+    gameService &&
+    gameService.toLowerCase().includes("roblox")
+  ) {
+
+    voucherCode =
+      prompt("Masukkan kode voucher Roblox:");
+
+    if (voucherCode === null) return;
+  }
+
+  const skrg = new Date();
+
+  database.ref('samz_orders/' + orderCode)
+  .update({
+
+    status: 'COMPLETED',
+
+    voucher: voucherCode,
+
+    waktu: skrg.toLocaleTimeString(
+      'id-ID',
+      {
+        hour: '2-digit',
+        minute: '2-digit'
+      }
+    ),
+
+    tanggal: skrg.toLocaleDateString('id-ID')
+
+  });
+}
+
+function rejectOrder(orderCode) {
+
+  if (confirm("Tolak pesanan ini?")) {
+
+    database.ref('samz_orders/' + orderCode)
+    .update({
+      status: 'REJECTED'
+    });
+  }
+}
+
+function deleteOrderRecord(orderCode) {
+
+  if (confirm("Hapus pesanan ini permanen?")) {
+
+    database.ref('samz_orders/' + orderCode)
+    .remove();
+  }
+}
+
+  function deleteReview(reviewKey) {
+
+if(confirm("Hapus rating dan ulasan ini?")){
+
+database.ref('samz_reviews/' + reviewKey)
+.remove();
+
+const row =
+document.getElementById(
+`row-review-${reviewKey}`
+);
+
+if(row){
+row.remove();
+}
+
+updateCounters();
+
+}
+
+}
+  
+  database.ref('samz_reviews')
+.on('child_removed', function(snapshot){
+
+const row =
+document.getElementById(
+`row-review-${snapshot.key}`
+);
+
+if(row){
+row.remove();
+}
+
+updateCounters();
+
+});
+
+// ================= START =================
+
+setTimeout(() => {
+
+  lucide.createIcons();
+
+  updateCounters();
+
+}, 1000);
+
+</script>
+</body>
+</html>

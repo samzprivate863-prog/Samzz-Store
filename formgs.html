@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Samzz Store - Top Up Genshin Impact Genesis Crystals Murah Instan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --card: #111827ee;
+      --accent-green: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59,130,246,0.7);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --glow-green: rgba(16,185,129,0.4);
+      --disabled: #4b5563;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(to bottom, #0a0e17, #0f172a);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 460px; margin: 0 auto; padding: 12px; padding-bottom: 100px; }
+
+    /* ================== BANNER ================== */
+    .banner {
+      position: relative;
+      height: 260px;
+      background: url('banner genshin.png') center/cover no-repeat;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(10,14,23,0.85) 100%);
+    }
+    .banner-content {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+    }
+    .banner-logo {
+      width: 80px;
+      height: 80px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      margin-bottom: 12px;
+    }
+    .banner-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .banner-text h1 { font-size: 1.8rem; margin: 0 0 8px 0; text-shadow: 0 2px 10px black; }
+    .info-tags { display: flex; gap: 12px; font-size: 0.9rem; }
+    .tag { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(4px); }
+
+    .section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+    .section:last-child { margin-bottom: 100px; }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-blue);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      box-shadow: 0 0 15px var(--accent-blue-glow);
+    }
+
+    input {
+      width: 100%;
+      max-width: 180px;
+      padding: 14px 16px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+    }
+    input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 6px rgba(59,130,246,0.4);
+    }
+
+    .paket-accordion { margin-top: 12px; }
+    .paket-header {
+      background: #0f172a;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .paket-header:hover, .paket-header.active {
+      background: rgba(59,130,246,0.1);
+      border-color: var(--accent-blue);
+    }
+    .paket-header .custom-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--muted);
+    }
+    .paket-header.active .custom-icon {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 12px var(--accent-blue-glow);
+    }
+    .paket-header span { flex: 1; font-weight: 600; }
+    .paket-header i.chevron { transition: transform 0.3s; }
+    .paket-header.active i.chevron { transform: rotate(180deg); }
+
+    .paket-content {
+      opacity: 0;
+      transform: translateY(-15px);
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.45s ease;
+      padding: 0 16px;
+    }
+    .paket-content.show {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 700px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .option-card {
+      background: #1e293b;
+      padding: 14px 10px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    .option-card:hover, .option-card.selected {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 30px var(--accent-blue-glow);
+      transform: scale(1.08) translateY(-4px);
+    }
+    .option-card strong { display: block; font-size: 1.1rem; margin-top: 6px; }
+    .option-card small { color: var(--muted); font-size: 0.85rem; }
+    .option-card img { width: 50px; height: 50px; object-fit: contain; }
+
+    .btn-wa {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 8px 25px rgba(16,185,129,0.5);
+      transition: all 0.3s;
+    }
+    .btn-wa:disabled {
+      background: var(--disabled);
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    /* Modal & Loading */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; }
+    .modal.show { display: flex; }
+    .modal-content { background: linear-gradient(135deg, #111827, #0f172a); border: 2px solid var(--accent-blue); border-radius: 20px; width: 90%; max-width: 420px; box-shadow: 0 0 40px var(--accent-blue-glow); }
+    .modal-header { background: rgba(59,130,246,0.15); padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h2 { margin: 0; font-size: 1.4rem; color: #60a5fa; }
+    .close-btn { font-size: 2rem; cursor: pointer; color: var(--muted); }
+    .modal-body { padding: 24px; text-align: center; }
+    .highlight-id { font-size: 1.3rem; font-weight: bold; color: #93c5fd; background: rgba(59,130,246,0.1); padding: 12px; border-radius: 12px; margin: 20px 0; }
+    .warning-text { color: #f87171; font-weight: 600; }
+    .modal-footer { padding: 16px 24px; display: flex; gap: 16px; border-top: 1px solid var(--border); justify-content: center; }
+    .btn-modal { padding: 12px 28px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+    .btn-modal.cancel { background: #374151; color: white; }
+    .btn-modal.confirm { background: linear-gradient(135deg, var(--accent-green), #059669); color: white; }
+
+    #paymentLoading {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center;
+    }
+  
+  .custom-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--muted);
+  transition: all 0.3s;
+}
+
+.custom-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+  
+  .server-button {
+  width: 100%;
+  padding: 14px 16px;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.server-button:hover,
+.server-button.active {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.3);
+}
+
+#serverModal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+}
+
+#serverModal.show {
+  display: flex;
+}
+
+.server-options {
+  background: #111827;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 360px;
+  padding: 20px;
+  border: 1px solid var(--accent-blue);
+}
+
+.server-options h3 {
+  margin: 0 0 16px 0;
+  text-align: center;
+  color: #60a5fa;
+}
+
+.server-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.server-item {
+  padding: 14px;
+  background: #1e293b;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.server-item:hover,
+.server-item.selected {
+  border-color: var(--accent-blue);
+  background: rgba(59,130,246,0.15);
+  transform: scale(1.05);
+}
+  
+  @keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-content">
+      <div class="banner-logo">
+        <img src="gs.jpg" alt="Genshin Impact">
+      </div>
+      <div class="banner-text">
+        <h1>Top Up Genshin Impact</h1>
+        <div class="info-tags">
+          <span class="tag"><i class="fas fa-globe"></i> Genshin Impact</span>
+          <span class="tag"><i class="fas fa-clock"></i> 5 - 15 menit</span>
+          <span class="tag"><i class="fas fa-headset"></i> 24 Jam</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+<div class="section">
+  <div class="step-title">
+    <div class="step-num">1</div>
+    Masukan UID & Pilih Server
+  </div>
+  
+  <div style="display: flex; gap: 12px; align-items: flex-end;">
+    <div style="flex: 1;">
+      <label style="font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; display: block;">UID Genshin Impact</label>
+      <input type="text" id="uidGenshin" placeholder="Masukkan UID " maxlength="9" inputmode="numeric"/>
+    </div>
+    
+    <div style="width: 140px;">
+      <label style="font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; display: block;">Server</label>
+      <button id="serverBtn" class="server-button">
+        Pilih Server <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+  </div>
+  
+  <input type="hidden" id="selectedServer" value="">
+</div>
+
+  <!-- Step 2 -->
+  <div class="section">
+    <div class="step-title">
+      <div class="step-num">2</div>
+      Pilih Paket
+    </div>
+    <div class="paket-accordion">
+      <div class="paket-header" data-target="crystals">
+        <div class="custom-icon">
+          <img src="crystals.png" alt="Robux">
+        </div>
+        <span>Genesis Crystals</span>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+      <div class="paket-content" id="crystals">
+        <div class="option-grid">
+          <div class="option-card" data-value="60 Genesis Crystals" data-price="Rp 15.000"><strong>60 GC</strong><small>Rp 15.000</small></div>
+          <div class="option-card" data-value="300 Genesis Crystals" data-price="Rp 65.000"><strong>300 GC</strong><small>Rp 65.000</small></div>
+          <div class="option-card" data-value="980 Genesis Crystals" data-price="Rp 195.000"><strong>980 GC</strong><small>Rp 195.000</small></div>
+          <div class="option-card" data-value="1.980 Genesis Crystals" data-price="Rp 390.000"><strong>1.980 GC</strong><small>Rp 390.000</small></div>
+          <div class="option-card" data-value="3.280 Genesis Crystals" data-price="Rp 650.000"><strong>3.280 GC</strong><small>Rp 650.000</small></div>
+          <div class="option-card" data-value="6.480 Genesis Crystals" data-price="Rp 1.250.000"><strong>6.480 GC</strong><small>Rp 1.250.000</small></div>
+          <div class="option-card" data-value="12.960 Genesis Crystals" data-price="Rp 2.450.000"><strong>12.960 GC</strong><small>Rp 2.450.000</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Pembayaran -->
+  <div class="section">
+    <div class="step-title">
+      <div class="step-num">3</div>
+      Pilih Pembayaran
+    </div>
+    <div class="paket-accordion">
+      <div class="paket-header" data-target="ewallet">
+        <i class="fas fa-wallet" style="font-size:1.8rem; color:var(--muted);"></i>
+        <span>E-Wallet</span>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+      <div class="paket-content" id="ewallet">
+        <div class="option-grid">
+          <div class="option-card" data-method="DANA"><img src="dana.jpg" alt="DANA"><strong>DANA</strong></div>
+          <div class="option-card" data-method="OVO"><img src="ovo.jpg" alt="OVO"><strong>OVO</strong></div>
+          <div class="option-card" data-method="GOPAY"><img src="gopay.jpg" alt="GoPay"><strong>GoPay</strong></div>
+        </div>
+      </div>
+
+      <div class="paket-header" data-target="qris">
+        <i class="fas fa-qrcode" style="font-size:1.8rem; color:var(--muted);"></i>
+        <span>QRIS</span>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+      <div class="paket-content" id="qris">
+        <div class="option-grid">
+          <div class="option-card" data-method="Dana"><img src="Qrdana.jpg" alt="Dana" style="width:60px;height:60px;"><strong>Dana</strong></div>
+          <div class="option-card" data-method="Ovo"><img src="Qrovo.jpg" alt="OVO" style="width:60px;height:60px;"><strong>OVO</strong></div>
+          <div class="option-card" data-method="Gopay"><img src="Qrgopay.png" alt="Gopay" style="width:60px;height:60px;"><strong>Gopay</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="warningModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>⚠️ PERINGATAN PENTING ⚠️</h2>
+      <span class="close-btn">×</span>
+    </div>
+    <div class="modal-body">
+      <p>Pastikan <strong>UID Genshin Impact</strong> yang Anda masukkan <strong>sudah BENAR 100%</strong>!</p>
+      <p class="highlight-id">UID: <span id="modalID"></span></p>
+      <p class="warning-text">Admin tidak bertanggung jawab jika UID salah.<br>Crystals tidak akan masuk dan tidak bisa refund.</p>
+    </div>
+    <div class="modal-footer">
+      <button id="btnCancel" class="btn-modal cancel">Cek Ulang</button>
+      <button id="btnConfirm" class="btn-modal confirm">Ya, Lanjutkan</button>
+    </div>
+  </div>
+  
+</div>
+  
+  </div> <!-- penutup modal warning -->
+
+<!-- Modal Server -->
+<div id="serverModal" class="modal">
+  <div class="server-options">
+    <h3>Pilih Server Genshin Impact</h3>
+    <div class="server-grid">
+      <div class="server-item" data-server="Asia">Asia</div>
+      <div class="server-item" data-server="America">America</div>
+      <div class="server-item" data-server="Europe">Europe</div>
+      <div class="server-item" data-server="TK">TK (Taiwan)</div>
+      <div class="server-item" data-server="HK">HK (Hong Kong)</div>
+      <div class="server-item" data-server="MO">MO (Macau)</div>
+    </div>
+    <button id="closeServerModal" style="margin-top:20px; width:100%; padding:12px; background:#374151; color:white; border:none; border-radius:12px; font-weight:600;">Tutup</button>
+  </div>
+</div>
+
+
+<button class="btn-wa" id="btnBayar" disabled>Buat Pesanan</button>
+
+<!-- Loading Screen -->
+<div id="paymentLoading">
+  <div style="width:90%; max-width:400px; background:#111827; padding:25px; border-radius:20px; text-align:center; color:white; box-shadow:0 0 40px rgba(0,0,0,0.7);">
+    <div id="loadingIcon" style="font-size:40px; margin-bottom:15px;">💳</div>
+    <h2 id="loadingTitle">Mengalihkan ke halaman pembayaran</h2>
+    <p id="loadingDesc">Pesanan sedang dibuat, mohon tunggu...</p>
+    <div id="progressContainer" style="margin-top:20px;">
+      <div style="width:100%; height:10px; background:#1f2937; border-radius:20px; overflow:hidden;">
+        <div id="progressBar" style="width:0%; height:100%; background:linear-gradient(90deg,#f59e0b,#fbbf24); transition:width 0.3s;"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:13px;">
+        <span id="progressText">Menghubungkan ke server...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+    </div>
+    <div id="successCheck" 
+style="display:none; width:120px; height:120px; border-radius:50%; background:#22c55e; justify-content:center; align-items:center; margin:auto; animation:popIn 0.5s ease;">
+  
+  <svg viewBox="0 0 52 52" width="70" height="70">
+    
+    <circle cx="26" cy="26" r="25"
+      fill="none"
+      stroke="white"
+      stroke-width="3"
+      opacity="0.3"/>
+    
+    <path id="checkPath"
+      fill="none"
+      stroke="white"
+      stroke-width="4"
+      d="M14 27l7 7 16-16"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-dasharray="48"
+      stroke-dashoffset="48"/>
+  </svg>
+</div> 
+  </div>
+</div>
+
+<script>
+  // ================== SCRIPT BARU DENGAN SERVER ==================
+  const uidInput = document.getElementById('uidGenshin');
+  const serverBtn = document.getElementById('serverBtn');
+  const serverModal = document.getElementById('serverModal');
+  const selectedServerInput = document.getElementById('selectedServer');
+  const btnBayar = document.getElementById('btnBayar');
+  const modal = document.getElementById('warningModal');
+
+  // Keyboard numeric + hanya angka
+  uidInput.addEventListener('input', () => {
+    uidInput.value = uidInput.value.replace(/\D/g, '');
+    checkComplete();
+  });
+
+  // Server Modal
+  serverBtn.addEventListener('click', () => {
+    serverModal.classList.add('show');
+  });
+
+  document.querySelectorAll('.server-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.server-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      
+      const serverName = item.dataset.server;
+      selectedServerInput.value = serverName;
+      serverBtn.innerHTML = `${serverName} <i class="fas fa-chevron-down"></i>`;
+      serverBtn.classList.add('active');
+      
+      setTimeout(() => {
+        serverModal.classList.remove('show');
+      }, 300);
+      
+      checkComplete();
+    });
+  });
+
+  document.getElementById('closeServerModal').addEventListener('click', () => {
+    serverModal.classList.remove('show');
+  });
+
+  // Toggle paket accordion (tetap dari script lama)
+  document.querySelectorAll('.paket-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const targetId = header.dataset.target;
+      const content = document.getElementById(targetId);
+      const chevron = header.querySelector('.chevron');
+
+      document.querySelectorAll('.paket-content.show').forEach(c => { 
+        if(c !== content) c.classList.remove('show'); 
+      });
+      document.querySelectorAll('.paket-header.active').forEach(h => { 
+        if(h !== header) h.classList.remove('active'); 
+      });
+
+      const willOpen = !content.classList.contains('show');
+      content.classList.toggle('show');
+      header.classList.toggle('active');
+      
+      if (chevron) chevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      checkComplete();
+    });
+  });
+
+  // Pilih paket & metode pembayaran
+  document.querySelectorAll('.option-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const isEwallet = card.closest('#ewallet') !== null;
+      
+      if (isEwallet) {
+        document.querySelectorAll('#qris .option-card').forEach(c => c.classList.remove('selected'));
+      } else {
+        document.querySelectorAll('#ewallet .option-card').forEach(c => c.classList.remove('selected'));
+      }
+
+      card.closest('.option-grid').querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      
+      checkComplete();
+    });
+  });
+
+  // Check Complete (dengan validasi server)
+  function checkComplete() {
+    const uidValid = /^\d{9}$/.test(uidInput.value.trim());
+    const paketSelected = document.querySelector('.option-card.selected');
+    const paymentSelected = document.querySelector('.option-card.selected[data-method]');
+    const serverSelected = selectedServerInput.value !== '';
+    
+    btnBayar.disabled = !(uidValid && paketSelected && paymentSelected && serverSelected);
+  }
+
+  // Tombol Bayar
+  btnBayar.addEventListener('click', () => {
+    modalID.textContent = uidInput.value.trim();
+    modal.classList.add('show');
+  });
+
+  document.querySelector('.close-btn').addEventListener('click', () => modal.classList.remove('show'));
+  document.getElementById('btnCancel').addEventListener('click', () => modal.classList.remove('show'));
+
+  // Tombol Confirm (dengan server)
+  document.getElementById('btnConfirm').addEventListener('click', () => {
+    modal.classList.remove('show');
+
+    const selectedPaket = document.querySelector('.option-card.selected');
+    const selectedPayment = document.querySelector('.option-card.selected[data-method]');
+    const server = selectedServerInput.value;
+
+    const paymentMethod = selectedPayment ? selectedPayment.dataset.method : 'Unknown';
+    const uid = uidInput.value.trim();
+    const isQRIS = document.querySelector('#qris .option-card.selected') !== null;
+
+    const loading = document.getElementById("paymentLoading");
+    loading.style.display = "flex";
+
+    let i = 0;
+    const steps = [
+      {val:20, text:"Menghubungkan ke server..."},
+      {val:40, text:"Memvalidasi UID..."},
+      {val:65, text:"Menyiapkan pembayaran..."},
+      {val:85, text:"Hampir selesai..."},
+      {val:100, text:"Berhasil!"}
+    ];
+
+    const interval = setInterval(() => {
+      if (i >= steps.length) {
+        clearInterval(interval);
+        
+        document.getElementById("loadingIcon").style.display = "none";
+        document.getElementById("loadingTitle").style.display = "none";
+        document.getElementById("loadingDesc").style.display = "none";
+        document.getElementById("progressContainer").style.display = "none";
+        document.getElementById("successCheck").style.display = "flex";
+        const checkPath = document.getElementById("checkPath");
+
+setTimeout(() => {
+  checkPath.style.animation = "drawCheck 0.6s ease forwards";
+}, 100);
+
+        setTimeout(() => {
+  const itemName = selectedPaket ? selectedPaket.dataset.value : '';
+  const total = parseInt((selectedPaket ? selectedPaket.dataset.price : '0').replace(/[^0-9]/g, '')) || 0;
+  const itemsString = encodeURIComponent(itemName);
+  const server = selectedServerInput.value;
+
+  const baseUrl = isQRIS ? 
+    `Qris.html?uid=${encodeURIComponent(uid)}&items=${itemsString}&total=${total}&game=genshin&qris=${paymentMethod}` :
+    `Dana.html?uid=${encodeURIComponent(uid)}&items=${itemsString}&total=${total}&method=${paymentMethod}&game=genshin`;
+
+  window.location.href = `${baseUrl}&server=${encodeURIComponent(server)}`;
+}, 1500);
+        return;
+      }
+      
+      document.getElementById("progressBar").style.width = steps[i].val + "%";
+      document.getElementById("progressPercent").textContent = steps[i].val + "%";
+      document.getElementById("progressText").textContent = steps[i].text;
+      i++;
+    }, 800);
+  });
+</script>
+</body>
+</html>

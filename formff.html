@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Samzz Store - Top Up FF Diamonds & Membership Murah Instan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --card: #111827ee;
+      --accent-green: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59,130,246,0.7); /* lebih cerah biru neon */
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --glow-green: rgba(16,185,129,0.4);
+      --disabled: #4b5563;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #0a0e17, #0f172a);
+    }
+    .container { max-width: 460px; margin: 0 auto; padding: 12px; padding-bottom: 100px; } /* beri ruang bawah untuk tombol fixed */
+
+    /* Banner (sama) */
+    .banner {
+      position: relative;
+      height: 260px;
+      background: url('https://wallpapers.com/images/hd/free-fire-banner-with-complete-cast-5vfv6tj9bc7x37rw.jpg') center/cover no-repeat;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(10,14,23,0.85) 100%);
+    }
+    .banner-content {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .banner-logo {
+      width: 80px;
+      height: 80px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      margin-bottom: 12px;
+      transition: transform 0.3s;
+    }
+    .banner-logo:hover { transform: scale(1.08); }
+    .banner-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .banner-text h1 { font-size: 1.8rem; margin: 0 0 8px 0; text-shadow: 0 2px 10px black; }
+    .info-tags { display: flex; gap: 12px; font-size: 0.9rem; }
+    .tag { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; backdrop-filter: blur(4px); }
+
+    .section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px; /* dikurangi supaya e-wallet lebih naik */
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+    .section:last-child { margin-bottom: 100px; } /* beri ruang ekstra di bawah e-wallet */
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .step-num {
+  width: 36px;
+  height: 36px;
+  background: var(--accent-blue);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+    input {
+      width: 50%;
+      padding: 14px 16px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+    input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.2);
+    }
+
+    .paket-accordion { margin-top: 12px; }
+    .paket-header {
+      background: #0f172a;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .paket-header:hover, .paket-header.active {
+      background: rgba(59,130,246,0.1); /* biru subtle saat hover */
+      border-color: var(--accent-blue);
+    }
+    .paket-header .custom-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--muted);
+      transition: all 0.3s;
+    }
+    .paket-header.active .custom-icon {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 12px var(--accent-blue-glow);
+    }
+    .paket-header .custom-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .paket-header span { flex: 1; font-weight: 600; }
+    .paket-header i.chevron { transition: transform 0.3s; }
+    .paket-header.active i.chevron { transform: rotate(180deg); }
+
+    .paket-content {
+      opacity: 0;
+      transform: translateY(-15px);
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.45s ease;
+      padding: 0 16px;
+    }
+    .paket-content.show {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 400px;   /* tinggi maksimal */
+  overflow-y: auto;    /* aktifkan scroll */
+  padding-right: 6px;  /* biar gak kepotong scrollbar */
+}
+  .paket-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.paket-content::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 10px;
+}
+
+.paket-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .option-card {
+      background: #1e293b;
+      padding: 14px 10px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+    .option-card:hover,
+    .option-card.selected {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 25px var(--accent-blue-glow);
+      transform: scale(1.06);
+    }
+    .option-card strong { display: block; font-size: 1.1rem; margin-top: 6px; }
+    .option-card small { color: var(--muted); font-size: 0.85rem; }
+    .option-card img { width: 50px; height: 50px; object-fit: contain; }
+
+    .btn-wa {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+    .btn-wa:disabled {
+      background: var(--disabled);
+      color: #9ca3af;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-wa:not(:disabled) {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 8px 25px rgba(16,185,129,0.5);
+    }
+    .btn-wa:not(:disabled):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(16,185,129,0.7);
+    }
+  
+  /* ── Tambahan untuk tampilan lebih hidup & neon ── */
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #111827, #0f172a);
+  border: 2px solid var(--accent-blue);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 0 40px var(--accent-blue-glow), 0 0 80px rgba(59,130,246,0.3);
+  overflow: hidden;
+  transform: scale(0.8);
+  animation: modalPop 0.4s forwards;
+}
+
+@keyframes modalPop {
+  to { transform: scale(1); }
+}
+
+.modal-header {
+  background: rgba(59,130,246,0.15);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  text-shadow: 0 0 10px var(--accent-blue);
+  color: #60a5fa;
+}
+
+.close-btn {
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.3s;
+}
+
+.close-btn:hover { color: #ef4444; transform: rotate(90deg); }
+
+.modal-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.modal-body p { margin: 12px 0; font-size: 1.05rem; }
+
+.highlight-id {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #93c5fd;
+  background: rgba(59,130,246,0.1);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.warning-text {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  display: flex;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  justify-content: center;
+}
+
+.btn-modal {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1.05rem;
+}
+
+.btn-modal.cancel {
+  background: #374151;
+  color: white;
+}
+
+.btn-modal.cancel:hover { background: #4b5563; transform: translateY(-2px); }
+
+.btn-modal.confirm {
+  background: linear-gradient(135deg, var(--accent-green), #059669);
+  color: white;
+  box-shadow: 0 0 20px var(--glow-green);
+}
+
+.btn-modal.confirm:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 35px rgba(16,185,129,0.8);
+}
+
+/* Upgrade tombol Bayar biar lebih glowing & hidup */
+.btn-wa:not(:disabled) {
+  background: linear-gradient(135deg, #10b981, #059669, #10b981);
+  background-size: 200% 200%;
+  animation: gradientFlow 8s ease infinite;
+  box-shadow: 0 0 25px rgba(16,185,129,0.6), 0 0 50px rgba(16,185,129,0.3);
+}
+
+.btn-wa:not(:disabled):hover {
+  animation-duration: 4s;
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 0 40px rgba(16,185,129,0.9), 0 0 70px rgba(16,185,129,0.5);
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Tambah glow subtle pada option-card saat hover/selected */
+.option-card:hover, .option-card.selected {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 30px var(--accent-blue-glow), inset 0 0 15px rgba(59,130,246,0.2);
+  transform: scale(1.08) translateY(-4px);
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+/* Input glow lebih dramatis */
+input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 6px rgba(59,130,246,0.4), inset 0 0 10px rgba(59,130,246,0.3);
+}
+
+/* Accordion header glow saat active */
+.paket-header.active {
+  background: rgba(59,130,246,0.15);
+  box-shadow: 0 0 25px rgba(59,130,246,0.4);
+}
+
+/* Fade in animation untuk modal */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+  
+@keyframes pop {
+  0% { transform: scale(0);}
+  100% { transform: scale(1);}
+}
+  #successCheck.show svg path {
+  animation: drawCheck 0.5s ease forwards;
+}
+
+@keyframes drawCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+  
+  /* PAYMENT DISABLED */
+.option-card.disabled-payment {
+  opacity: 0.6;
+  pointer-events: none;
+  position: relative;
+  border: 2px solid #ef4444;
+  background: #3f0d0d;
+}
+
+.option-card.disabled-payment::after {
+  content: "SEGERA HADIR";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-content">
+      <div class="banner-logo">
+        <img src="ff.jpg" alt="Samzz Logo">
+      </div>
+      <div class="banner-text">
+        <h1>Free Fire Diamonds & Membership</h1>
+        <div class="info-tags">
+          <span class="tag"><i class="fas fa-globe"></i> Garena</span>
+          <span class="tag"><i class="fas fa-clock"></i>  5 - 10 menit</span>
+          <span class="tag"><i class="fas fa-headset"></i> 24 Jam</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="section">
+    <div class="step-title">
+      <div class="step-num">1</div>
+      Masukan ID Akun Anda
+    </div>
+    <input type="text" id="idFF" placeholder="Masukkan ID " maxlength="13" pattern="[0-9]*" inputmode="numeric"/>
+  </div>
+
+  <!-- Step 2: Pilih Paket -->
+  <div class="section">
+    <div class="step-title">
+      <div class="step-num">2</div>
+      Pilih Paket
+    </div>
+    <div class="paket-accordion">
+      <div class="paket-header" data-target="diamond">
+        <div class="custom-icon">
+          <img src="berlian.png" alt="Diamonds">
+        </div>
+        <span>Diamonds</span>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+      <div class="paket-content" id="diamond">
+        <div class="option-grid">
+          <div class="option-card" data-value="5 💎" data-price="Rp 1.500"><strong>5 💎</strong><small>Rp 1.500</small></div>
+          <div class="option-card" data-value="10 💎" data-price="Rp 2.500"><strong>10 💎</strong><small>Rp 2.500</small></div>
+          <div class="option-card" data-value="15 💎" data-price="Rp 3.500"><strong>15 💎</strong><small>Rp 3.500</small></div>
+          <div class="option-card" data-value="20  💎 " data-price="RP 4.800" ><strong>20 💎</strong><small>RP 4.800</small></div>
+          <div class="option-card" data-value="25  💎 " data-price="RP 6.000" ><strong>25 💎</strong><small>RP 6.000</small></div>
+          <div class="option-card" data-value="30  💎 " data-price="RP 6.700" ><strong>30 💎</strong><small>RP 6.700</small></div>
+          <div class="option-card" data-value="40  💎 " data-price="RP 8.800" ><strong>40 💎</strong><small>RP 8.800</small></div>
+          <div class="option-card" data-value="55  💎 " data-price="RP 9.700" ><strong>55 💎</strong><small>RP 9.700</small></div>
+          <div class="option-card" data-value="60  💎 " data-price="RP 9.900" ><strong>60 💎</strong><small>RP 9.900</small></div>
+          <div class="option-card" data-value="70  💎 " data-price="RP 10.000" ><strong>70 💎</strong><small>RP 10.000</small></div>
+          <div class="option-card" data-value="75  💎 " data-price="RP 11.700" ><strong>75 💎</strong><small>RP 11.700</small></div>
+          <div class="option-card" data-value="80  💎 " data-price="RP 12.600" ><strong>80 💎</strong><small>RP 12.600</small></div>
+          <div class="option-card" data-value="90  💎 " data-price="RP 14.700" ><strong>90 💎</strong><small>RP 14.700</small></div>
+          <div class="option-card" data-value="90  💎 " data-price="RP 15.600" ><strong>95 💎</strong><small>RP 15.600</small></div>
+          <div class="option-card" data-value="100 💎 " data-price="RP 17.000" ><strong>100 💎</strong><small>RP 17.000</small></div>
+          <div class="option-card" data-value="140  💎 " data-price="RP 19.000" ><strong>140 💎</strong><small>RP 19.000</small></div>
+          <div class="option-card" data-value="160  💎 " data-price="RP 24.500" ><strong>160 💎</strong><small>RP 24.500</small></div>
+          <div class="option-card" data-value="200  💎 " data-price="RP 30.500" ><strong>200 💎</strong><small>RP 30.500</small></div>
+          <div class="option-card" data-value="250  💎 " data-price="RP 37.700" ><strong>250 💎</strong><small>RP 37.700</small></div>
+          <div class="option-card" data-value="300  💎 " data-price="RP 43.500" ><strong>300 💎</strong><small>RP 43.500</small></div>
+          <div class="option-card" data-value="355  💎 " data-price="RP 49.000" ><strong>355 💎</strong><small>RP 49.000</small></div>
+          <div class="option-card" data-value="400  💎 " data-price="RP 58.500" ><strong>400 💎</strong><small>RP 58.500</small></div>
+          <div class="option-card" data-value="455  💎 " data-price="RP 64.700" ><strong>455 💎</strong><small>RP 64.700</small></div>
+          <div class="option-card" data-value="500 💎 " data-price="RP 69.700" ><strong>500 💎</strong><small>RP 69.700</small></div>
+          <div class="option-card" data-value="550  💎 " data-price="RP 79.500" ><strong>565 💎</strong><small>RP 79.500</small></div>
+          <div class="option-card" data-value="600 💎 " data-price="RP 85.800" ><strong>600 💎</strong><small>RP 85.800</small></div>
+          <div class="option-card" data-value="655  💎 " data-price="RP 91.900" ><strong>655 💎</strong><small>RP 91.900</small></div>
+          <div class="option-card" data-value="700 💎 " data-price="RP 97.800" ><strong>700 💎</strong><small>RP 97.800</small></div>
+          <div class="option-card" data-value="720 💎" data-price="Rp 98.500"><strong>720 💎</strong><small>Rp 98.500</small></div>
+          <div class="option-card" data-value="770 💎 " data-price="RP 105.600" ><strong>770 💎</strong><small>RP 105.600</small></div>
+          <div class="option-card" data-value="800 💎 " data-price="RP 109.700" ><strong>800 💎</strong><small>RP 109.700</small></div>
+          <div class="option-card" data-value="860 💎 " data-price="RP 116.800" ><strong>860 💎</strong><small>RP 116.800</small></div>
+          <div class="option-card" data-value="930 💎 " data-price="RP 126.500" ><strong>930 💎</strong><small>RP 126.500</small></div>
+          <div class="option-card" data-value="1000 💎 " data-price="RP 137.500" ><strong>1000 💎</strong><small>RP 137.500</small></div>
+          <div class="option-card" data-value="1050 💎 " data-price="RP 144.700" ><strong>1050 💎</strong><small>RP 144.700</small></div>
+          <div class="option-card" data-value="1075 💎 " data-price="RP 146.500" ><strong>1075 💎</strong><small>RP 146.600</small></div>
+          <div class="option-card" data-value="1080 💎 " data-price="RP 146.900" ><strong>1080 💎</strong><small>RP 146.900</small></div>
+          <div class="option-card" data-value="1125 💎 " data-price="RP 153.500" ><strong>1125 💎</strong><small>RP 153.500</small></div>
+          <div class="option-card" data-value="1145 💎 " data-price="RP 155.700" ><strong>1145 💎</strong><small>RP 155.700</small></div>
+          <div class="option-card" data-value="1200 💎 " data-price="RP 164.500" ><strong>1200 💎</strong><small>RP 164.500</small></div>
+          <div class="option-card" data-value="1215 💎 " data-price="RP 165.200" ><strong>1215 💎</strong><small>RP 165.200</small></div>
+          <div class="option-card" data-value="1300 💎 " data-price="RP 177.600" ><strong>1300 💎</strong><small>RP 177.600</small></div>
+          <div class="option-card" data-value="1450 💎 " data-price="RP 191.700" ><strong>1450 💎</strong><small>RP 191.700</small></div>
+          
+        </div>
+      </div>
+
+      <div class="paket-header" data-target="membership">
+        <div class="custom-icon">
+          <img src="Membership.jpg" alt="Membership">
+        </div>
+        <span>Membership</span>
+        <i class="fas fa-chevron-down chevron"></i>
+      </div>
+      <div class="paket-content" id="membership">
+        <div class="option-grid">
+          <div class="option-card" data-value="Mingguan" data-price="Rp 30.000"><strong>Mingguan</strong><small>Rp 31.000</small></div>
+          <div class="option-card" data-value="Bulanan" data-price="Rp 88.000"><strong>Bulanan</strong><small>Rp 90.200</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Pilih Pembayaran -->
+<div class="section">
+  <div class="step-title">
+    <div class="step-num">3</div>
+    Pilih Pembayaran
+  </div>
+  <div class="paket-accordion">
+
+    <!-- E-WALLET -->
+    <div class="paket-header" data-target="ewallet">
+      <i class="fas fa-wallet" style="font-size:1.8rem; color:var(--muted);"></i>
+      <span>E-Wallet</span>
+      <i class="fas fa-chevron-down chevron"></i>
+    </div>
+    <div class="paket-content" id="ewallet">
+      <div class="option-grid">
+        <div class="option-card" data-method="DANA">
+          <img src="dana.jpg" alt="DANA">
+          <strong>DANA</strong>
+        </div>
+        <div class="option-card disabled-payment">
+  <img src="ovo.jpg" alt="OVO">
+  <strong>OVO</strong>
+</div>
+        <div class="option-card" data-method="GOPAY">
+          <img src="gopay.jpg" alt="GoPay">
+          <strong>GoPay</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- QRIS -->
+    <div class="paket-header" data-target="qris">
+      <i class="fas fa-qrcode" style="font-size:1.8rem; color:var(--muted);"></i>
+      <span>QRIS</span>
+      <i class="fas fa-chevron-down chevron"></i>
+    </div>
+    <div class="paket-content" id="qris">
+      <div class="option-grid">
+        <div class="option-card" data-method="Dana">
+          <img src="Qrdana.jpg" alt="Dana" style="width:60px;height:60px;">
+          <strong>Dana</strong>
+        </div>
+        <div class="option-card disabled-payment">
+  <img src="Qrovo.jpg" alt="OVO" style="width:60px;height:60px;">
+  <strong>OVO</strong>
+</div>
+        <div class="option-card" data-method="Gopay">
+          <img src="Qrgopay.png" alt="Gopay" style="width:60px;height:60px;">
+          <strong>Gopay</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+</div>
+</div>
+  
+  <!-- Custom Modal Peringatan -->
+<div id="warningModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>⚠️ PERINGATAN PENTING ⚠️</h2>
+      <span class="close-btn">×</span>
+    </div>
+    <div class="modal-body">
+      <p>Pastikan ID Free Fire yang Anda masukkan <strong>sudah BENAR 100%</strong>!</p>
+      <p class="highlight-id">ID yang dimasukkan: <span id="modalID"></span></p>
+      <p class="warning-text">Admin <strong>tidak bertanggung jawab</strong> jika ID yang kamu masukan salah.<br>
+      Diamond tidak akan masuk dan <strong>tidak bisa refund</strong>.</p>
+    </div>
+    <div class="modal-footer">
+      <button id="btnCancel" class="btn-modal cancel">Cek Ulang</button>
+      <button id="btnConfirm" class="btn-modal confirm">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<button class="btn-wa" id="btnBayar" disabled>Buat pesanan</button>
+      
+      <!-- PAYMENT LOADING MODERN -->
+<div id="paymentLoading" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  font-family:sans-serif;
+">
+
+  <div style="
+    width:90%;
+    max-width:400px;
+    background:#111827;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.7);
+  ">
+
+    <!-- ICON -->
+    <div id="loadingIcon" style="font-size:40px; margin-bottom:15px;">
+      💳
+    </div>
+
+    <h2 id="loadingTitle">Mengalihkan ke halaman pembayaran</h2>
+<p id="loadingDesc">Pesanan sedang dibuat, mohon tunggu...</p>
+
+    <!-- PROGRESS BAR -->
+    <div id="progressContainer" style="margin-top:20px;">
+      <div style="
+        width:100%;
+        height:10px;
+        background:#1f2937;
+        border-radius:20px;
+        overflow:hidden;
+      ">
+        <div id="progressBar" style="
+          width:0%;
+          height:100%;
+          background:linear-gradient(90deg,#f59e0b,#fbbf24);
+          transition:width 0.3s;
+        "></div>
+      </div>
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        margin-top:8px;
+        font-size:13px;
+      ">
+        <span id="progressText">Menghubungkan ke server...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+    </div>
+
+    <div id="successCheck" style="
+  display:none;
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  background:#22c55e;
+  justify-content:center;
+  align-items:center;
+  margin:auto;
+  animation:pop 0.4s ease;
+">
+  <svg viewBox="0 0 24 24" width="60" height="60">
+    <path fill="none" stroke="white" stroke-width="3"
+      d="M5 13l4 4L19 7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-dasharray="30"
+      stroke-dashoffset="30"
+      id="checkPath"
+    />
+  </svg>
+</div>
+
+  </div>
+</div>
+</div>
+
+<script>
+  const idInput = document.getElementById('idFF');
+  const btnBayar = document.getElementById('btnBayar');
+  const modal = document.getElementById('warningModal');
+  const modalID = document.getElementById('modalID');
+  const btnConfirm = document.getElementById('btnConfirm');
+  const btnCancel = document.getElementById('btnCancel');
+  const closeBtn = document.querySelector('.close-btn');
+
+  idInput.addEventListener('input', checkComplete);
+
+  // Accordion & option selection
+  document.querySelectorAll('.paket-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const targetId = header.dataset.target;
+      const content = document.getElementById(targetId);
+      const chevron = header.querySelector('.chevron');
+
+      document.querySelectorAll('.paket-content.show').forEach(c => {
+        if (c !== content) c.classList.remove('show');
+      });
+      document.querySelectorAll('.paket-header.active').forEach(h => {
+        if (h !== header) h.classList.remove('active');
+      });
+
+      content.classList.toggle('show');
+      header.classList.toggle('active');
+      chevron.style.transform = content.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+      checkComplete();
+    });
+  });
+
+  // Pilih Paket (Diamonds / Membership)
+  document.querySelectorAll('.paket-content .option-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const currentGrid = card.closest('.option-grid');
+      currentGrid.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      checkComplete();
+    });
+  });
+
+  // Mutual Exclusive Selection (E-Wallet & QRIS)
+  document.querySelectorAll('#ewallet .option-card, #qris .option-card').forEach(card => {
+    card.addEventListener('click', () => {
+      if (card.classList.contains('disabled-payment')) return;
+
+      const isEwallet = card.closest('#ewallet') !== null;
+      
+      if (isEwallet) {
+        document.querySelectorAll('#qris .option-card').forEach(c => c.classList.remove('selected'));
+      } else {
+        document.querySelectorAll('#ewallet .option-card').forEach(c => c.classList.remove('selected'));
+      }
+
+      const currentGrid = card.closest('.option-grid');
+      currentGrid.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+      
+      card.classList.add('selected');
+      checkComplete();
+    });
+  });
+
+  function checkComplete() {
+    const idValid = idInput.value.trim().length >= 8;
+    const paketSelected = document.querySelector('.paket-content .option-card.selected');
+    const paymentSelected = document.querySelector('.option-card.selected[data-method]');
+
+    btnBayar.disabled = !(idValid && paketSelected && paymentSelected);
+  }
+
+  // Tampilkan modal saat klik bayar
+  btnBayar.addEventListener('click', () => {
+    const id = idInput.value.trim();
+    modalID.textContent = id || '(belum diisi)';
+    modal.classList.add('show');
+  });
+    
+  // Tutup modal
+  closeBtn.addEventListener('click', () => modal.classList.remove('show'));
+  btnCancel.addEventListener('click', () => modal.classList.remove('show'));
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('show');
+  });
+
+  btnConfirm.addEventListener('click', () => {
+    modal.classList.remove('show');
+
+    const selectedCard = document.querySelector('.option-card.selected[data-method]');
+    const paymentMethod = selectedCard ? selectedCard.dataset.method : 'Unknown';
+    const id = idInput.value.trim();
+    const isQRIS = document.querySelector('#qris .option-card.selected') !== null;
+
+    if (["DANA","OVO","GOPAY"].includes(paymentMethod.toUpperCase()) || isQRIS) {
+      
+      const loading = document.getElementById("paymentLoading");
+      loading.style.display = "flex";
+
+      let progress = 0;
+      const steps = [
+        { val: 20, text: "Menghubungkan ke server..." },
+        { val: 40, text: "Memvalidasi data..." },
+        { val: 65, text: "Menyiapkan pembayaran..." },
+        { val: 85, text: "Hampir selesai..." },
+        { val: 100, text: "Berhasil!" }
+      ];
+
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i >= steps.length) {
+          clearInterval(interval);
+
+          document.getElementById("loadingIcon").style.display = "none";
+          document.getElementById("loadingTitle").style.display = "none";
+          document.getElementById("loadingDesc").style.display = "none";
+          document.getElementById("progressContainer").style.display = "none";
+
+          const check = document.getElementById("successCheck");
+          check.style.display = "flex";
+          check.classList.add("show");
+
+          setTimeout(() => {
+            // Mengambil paket yang dipilih secara akurat
+            const paketCard = document.querySelector('.paket-content .option-card.selected');
+            const itemName = paketCard ? paketCard.dataset.value : '';
+            const priceText = paketCard ? paketCard.dataset.price : '0';
+            const total = parseInt(priceText.replace(/[^0-9]/g, '')) || 0;
+
+            const itemsString = encodeURIComponent(itemName);
+
+            if (isQRIS) {
+              window.location.href = `Qris.html?id=${id}&items=${itemsString}&total=${total}&qris=${paymentMethod}&service=Garena%20Free%20Fire`;
+            } else {
+              window.location.href = `Dana.html?id=${id}&items=${itemsString}&total=${total}&method=${paymentMethod}&service=Garena%20Free%20Fire`;
+            }
+          }, 1500);
+          return;
+        }
+
+        progress = steps[i].val;
+        document.getElementById("progressBar").style.width = progress + "%";
+        document.getElementById("progressPercent").textContent = progress + "%";
+        document.getElementById("progressText").textContent = steps[i].text;
+        i++;
+      }, 500);
+
+      return;
+    }
+  });
+</script>
+</body>
+</html>
